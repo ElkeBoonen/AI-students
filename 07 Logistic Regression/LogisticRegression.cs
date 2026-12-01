@@ -13,7 +13,7 @@ public class LogisticRegression
         Bias = bias;
     }
 
-    // Een leeg model: alle gewichten 0 en bias 0 (startpunt om te trainen).
+    // Een leeg model: alle gewichten 0 en bias 0 (startpunt om te trainen).    
     public LogisticRegression(int aantalKenmerken) : this(new double[aantalKenmerken], 0) { }
 
     // =====================================================================
@@ -23,11 +23,12 @@ public class LogisticRegression
     // z = w1·x1 + w2·x2 + ... + b
     public double GewogenSom(double[] x)
     {
-        // Stappen:
-        // 1  start met z = Bias
-        // 2  voor elk kenmerk i: tel Weights[i] · x[i] op bij z
-        // 3  geef z terug
-        return 0;
+        double z = Bias;
+        for (int i=0; i < x.Length; i++)
+        {
+            z += Weights[i]*x[i];
+        }
+        return z;
     }
 
     // =====================================================================
@@ -37,25 +38,23 @@ public class LogisticRegression
     // S(z) = 1 / (1 + e^(−z))
     public static double Sigmoid(double z)
     {
-        // Stappen:
-        // 1  e^(−z) schrijf je in C# als Math.Exp(-z)
-        // 2  geef 1 / (1 + e^(−z)) terug
-        return 0;
+        double noemer = 1 + Math.Exp(-z);
+
+        return 1/noemer;
     }
 
     public double VoorspelKans(double[] x)
     {
         // Stappen:
-        // 1  bereken z met GewogenSom(x)
-        // 2  geef Sigmoid(z) terug
-        return 0;
+        double z = GewogenSom(x);
+        return Sigmoid(z);
     }
 
     public int Voorspel(double[] x)
     {
         // Stappen:
-        // 1  bereken de kans met VoorspelKans(x)
-        // 2  kans >= 0.5?  ->  1, anders 0
+        double kans = VoorspelKans(x);
+        if (kans >= 0.5) return 1;
         return 0;
     }
 
@@ -67,13 +66,23 @@ public class LogisticRegression
     public void TrainStap(double[] x, int label, double leerSnelheid)
     {
         // Stappen:
-        // 1  fout = VoorspelKans(x) − label
-        // 2  voor elk kenmerk i: Weights[i] = Weights[i] − leerSnelheid · fout · x[i]
-        // 3  Bias = Bias − leerSnelheid · fout
+        double fout = VoorspelKans(x) - label;
+        for (int i = 0; i < Weights.Length; i++)
+        {
+            Weights[i] -= leerSnelheid * fout * x[i];
+        }
+        Bias -= leerSnelheid * fout;
     }
 
     public void Train(List<Sample> data, double leerSnelheid, int aantalStappen)
     {
+        for (int i = 0; i < aantalStappen; i++)
+        {
+            foreach(Sample s in data)
+            {
+                TrainStap(s.Features, s.Label, leerSnelheid);
+            }
+        }
         // Stappen:
         // 1  herhaal aantalStappen keer:
         // 2      voor elk voorbeeld s in data: TrainStap(s.Features, s.Label, leerSnelheid)

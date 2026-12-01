@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\01 Randomness\\01 Randomness\\01 Randomness.csproj",
+      "projectUniqueName": "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\01 Randomness\\01 Randomness.csproj",
       "projectName": "01 Randomness",
-      "projectPath": "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\01 Randomness\\01 Randomness\\01 Randomness.csproj",
+      "projectPath": "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\01 Randomness\\01 Randomness.csproj",
       "packagesPath": "C:\\Users\\u0116591\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\01 Randomness\\01 Randomness\\obj\\",
+      "outputPath": "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\01 Randomness\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\u0116591\\AppData\\Roaming\\NuGet\\NuGet.Config"

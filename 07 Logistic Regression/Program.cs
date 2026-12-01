@@ -58,7 +58,7 @@ Console.WriteLine("stappen  train   test   kans virginica bloem les 5");
 foreach (int stappen in new[] { 1, 10, 100, 1000, 5000 })
 {
     var model = new LogisticRegression(4);
-    model.Train(train, 0.01, stappen);
+    model.Train(train, 0.001, stappen);
     Console.WriteLine($"{stappen,7}  {Accuracy(model, train),5:P0}  {Accuracy(model, test),5:P0}   {model.VoorspelKans(bloem):0.00}");
 }
 

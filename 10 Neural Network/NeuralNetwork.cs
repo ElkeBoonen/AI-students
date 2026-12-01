@@ -42,19 +42,20 @@ public class NeuralNetwork
     public static double Sigmoid(double z)
     {
         // Stappen:
-        // 1  bereken e^(−z) met Math.Exp(-z)
-        // 2  geef 1 / (1 + dat getal) terug  (let op de haakjes)
-        return 0;
+        double noemer = 1 + Math.Exp(-z);
+        return 1/noemer;
     }
 
     // z = b + Σ w[i] · x[i], dan door de sigmoid (= Logistic Regression uit les 7)
     public static double Neuron(double[] x, double[] w, double b)
     {
         // Stappen:
-        // 1  start met z = b
-        // 2  voor elke input i: z += w[i] · x[i]
-        // 3  geef Sigmoid(z) terug
-        return 0;
+        double z = b;
+        for (int i = 0; i < x.Length; i++)
+        {
+            z += w[i]*x[i];
+        }
+        return Sigmoid(z);
     }
 
     // =====================================================================
@@ -66,28 +67,26 @@ public class NeuralNetwork
     {
         double[] uitvoer = new double[w.Length];
         // Stappen:
-        // 1  voor elk neuron j van de laag (w.Length neuronen):
-        // 2    uitvoer[j] = Neuron(x, w[j], b[j])
+        for (int j = 0; j < w.Length; j++)
+        {
+            uitvoer[j] = Neuron(x, w[j], b[j]);
+        }
         return uitvoer;
     }
 
     // Input → verborgen laag → output. De verborgen laag heb je nodig bij het trainen.
     public (double Output, double[] Verborgen) Forward(double[] x)
     {
-        // Stappen:
-        // 1  verborgen = Laag(x, W1, B1)
-        // 2  output = Neuron(verborgen, W2, B2)
-        // 3  geef (output, verborgen) terug
-        return (0, new double[W2.Length]);
+        double[] verborgen = Laag(x, W1, B1);
+        double output = Neuron(verborgen, W2, B2);
+        return (output, verborgen);
     }
 
     // Verlies = ½ · (target − output)²
     public static double Verlies(double target, double output)
     {
-        // Stappen:
-        // 1  fout = target − output
-        // 2  geef 0.5 · fout · fout terug
-        return 0;
+        double fout = target - output;
+        return 0.5 * fout * fout;
     }
 
     // =====================================================================
@@ -99,14 +98,27 @@ public class NeuralNetwork
     {
         // Stappen:
         // 1  forward pass: var (output, verborgen) = Forward(x)
-        // 2  gradientOutput = (target − output) · SigmoidAfgeleide(output)
+        var (output, verborgen) = Forward(x);
+        double gradientOutput = (target - output) * SigmoidAfgeleide(output);
+        double[] gradientVerborgen = new double[x.Length];
+        for (int j = 0; j < x.Length; j++)
+        {
+            gradientVerborgen[j] = gradientOutput * W2[j] * SigmoidAfgeleide(verborgen[j]);
+            W2[j] += eta * gradientOutput * verborgen[j];
+            B2 += eta * gradientOutput;
+            for (int i = 0; i < W1.Length; i++)
+            {
+                W1[j][i] += eta * gradientVerborgen[j] * x[i];
+                B1[j] += eta * gradientVerborgen[j] ; 
+            }
+        }
         // 3  per verborgen neuron j:
         //      gradientVerborgen[j] = gradientOutput · W2[j] · SigmoidAfgeleide(verborgen[j])
         //    (doe dit VÓÓR je W2 aanpast: je hebt de oude W2 nodig)
         // 4  laag 2: W2[j] += eta · gradientOutput · verborgen[j]   en   B2 += eta · gradientOutput
         // 5  laag 1: W1[j][i] += eta · gradientVerborgen[j] · x[i]   en   B1[j] += eta · gradientVerborgen[j]
         // 6  geef gradientOutput terug
-        return 0;
+        return gradientOutput;
     }
 
     // =====================================================================

@@ -26,11 +26,12 @@ public class MatrixFactorization
     // r̂ = u · v = u[0]·v[0] + u[1]·v[1] + ...
     public static double Predict(double[] u, double[] v)
     {
-        // Stappen:
-        // 1  start met som = 0
-        // 2  voor elke factor k: som += u[k] · v[k]
-        // 3  geef de som terug
-        return 0;
+        double som = 0;
+        for (int i =0; i < u.Length; i++)
+        {
+            som += u[i]*v[i];
+        }
+        return som;
     }
 
     // =====================================================================
@@ -42,11 +43,18 @@ public class MatrixFactorization
     {
         // Stappen:
         // 1  voorspelling = Predict(u, v)
+        double voorspelling = Predict(u,v);
         // 2  fout = rating − voorspelling
-        // 3  voor elke factor k:  u[k] = u[k] + alpha · fout · v[k]
-        //                         v[k] = v[k] + alpha · fout · (de OUDE u[k])
-        // 4  geef de fout terug
-        return 0;
+        double fout = rating - voorspelling;
+
+        for (int k=0; k < u.Length; k++)
+        {
+            double temp = u[k];
+            u[k] = u[k] + alpha * fout * v[k];
+            v[k] = v[k] + alpha * fout * temp;
+        }
+
+        return fout;
     }
 
     // =====================================================================
@@ -57,15 +65,36 @@ public class MatrixFactorization
     public static double Rmse(double[] echt, double[] voorspeld)
     {
         // Stappen:
+        double som = 0;
+        for (int i=0; i < echt.Length; i++)
+        {
+            double fout = echt[i]-voorspeld[i];
+            som += fout*fout;
+
+        }
+        som /= echt.Length;
         // 1  per rating: fout = echt − voorspeld, tel fout² op
         // 2  deel door het aantal ratings (MSE)
         // 3  geef de vierkantswortel terug: Math.Sqrt(...)
-        return 0;
+        return Math.Sqrt(som);
     }
 
     // Pseudocode: cursus p. 70-71
     public void Train(double alpha, int iteraties)
     {
+        for (int i=0; i < iteraties; i++)
+        {
+            for (int g=0; g < Ratings.GetLength(0); g++)
+            {
+                for (int f=0; f < Ratings.GetLength(1); f++)
+                {
+                    if (Ratings[g,f] != 0)
+                    {
+                        UpdateStep(GebruikerFactoren[g], ItemFactoren[f], Ratings[g, f], alpha);
+                    }
+                }
+            }
+        }
         // Stappen:
         // 1  herhaal iteraties keer:
         // 2    voor elke gebruiker g en elke film f (Ratings.GetLength(0) en (1))
@@ -114,11 +143,17 @@ public class MatrixFactorization
     // Een rij per gebruiker of film met kleine willekeurige getallen tussen 0 en 1.
     private static double[][] Willekeurig(int rijen, int factoren, Random random)
     {
+        Console.WriteLine("MATRIX 1");
         var m = new double[rijen][];
         for (int i = 0; i < rijen; i++)
         {
             m[i] = new double[factoren];
-            for (int k = 0; k < factoren; k++) m[i][k] = random.NextDouble();
+            for (int k = 0; k < factoren; k++) 
+            { 
+                m[i][k] = random.NextDouble();
+                Console.Write(Math.Round(m[i][k],2) + "\t");
+            }
+            Console.WriteLine();
         }
         return m;
     }

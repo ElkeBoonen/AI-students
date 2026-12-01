@@ -53,6 +53,8 @@ Check("Rita – film A", model.Voorspel(3, 0), "0.007");
 Console.WriteLine();
 model.Print(gebruikers, films);
 
+
+
 // ---------------------------------------------------------------------
 Console.WriteLine("\n===== BLOK 4 – Hoe groot is een stapje? =====");
 // ---------------------------------------------------------------------
