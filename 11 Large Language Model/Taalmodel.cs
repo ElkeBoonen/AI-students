@@ -99,9 +99,9 @@ public class Taalmodel
         for (int k = 0; k < input.Length; k++)
         {
             fout[k] = OneHot(volgende)[k]-voorspelling[k];
-            double[] gradientEmb = new double[Embedding.Length];
+            double[] gradientEmb = new double[embed.Length];
             double som = 0;
-            for (int j = 0; j < Embedding.Length; j++)
+            for (int j = 0; j < embed.Length; j++)
             {
                som += fout[k]*Output[j,k];
 
