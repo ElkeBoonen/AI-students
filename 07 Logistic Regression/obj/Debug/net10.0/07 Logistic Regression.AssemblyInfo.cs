@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("07 Logistic Regression")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+de1a86a3fac29e8ab949e553dfd6109c1cf63d06")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
 [assembly: System.Reflection.AssemblyProductAttribute("07 Logistic Regression")]
 [assembly: System.Reflection.AssemblyTitleAttribute("07 Logistic Regression")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

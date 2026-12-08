@@ -31,10 +31,16 @@ public class Taalmodel
     public static double Cosine(double[] a, double[] b)
     {
         // Stappen:
-        // 1  product = 0, normA = 0, normB = 0
+        double product = 0, normA = 0, normB = 0;
+        for (int i = 0; i < a.Length; i++)
+        {
+            product += a[i]*b[i];
+            normA += a[i]*a[i];
+            normB += b[i]*b[i];
+        }
         // 2  voor elke dimensie i: product += a[i]·b[i], normA += a[i]², normB += b[i]²
         // 3  geef product / (√normA · √normB) terug
-        return 0;
+        return product / (Math.Sqrt(normA)*Math.Sqrt(normB));
     }
 
     // =====================================================================
@@ -45,10 +51,17 @@ public class Taalmodel
     public static double[] Softmax(double[] scores, double temperatuur = 1)
     {
         double[] uit = new double[scores.Length];
+        double som = 0;
         // Stappen:
+        for (int i =0; i < scores.Length; i++)
+        {
+            uit[i] = Math.Exp(scores[i]/temperatuur);
+            som += uit[i];
+        }
         // 1  blaas elke score op: uit[i] = Math.Exp(scores[i] / temperatuur)
         // 2  tel alles op
         // 3  deel elke uit[i] door die som
+        for (int i =0; i < uit.Length; i++) uit[i] /= som;
         return uit;
     }
 
@@ -60,9 +73,9 @@ public class Taalmodel
     public static double[] OneHot(char letter)
     {
         double[] v = new double[AantalLetters];
-        // Stappen:
-        // 1  de positie van de letter: letter − 'a'  ('a' → 0, 'b' → 1, ...)
-        // 2  zet daar een 1
+        // Stappen: 
+        int index = letter - 'a';
+        v[index] = 1;
         return v;
     }
 
@@ -70,15 +83,37 @@ public class Taalmodel
     public double[] Voorspel(char letter)
     {
         // Stappen:
-        // 1  input = OneHot(letter)
-        // 2  emb = MaalMatrix(input, Embedding)
-        // 3  geef MaalMatrix(emb, Output) terug
-        return new double[AantalLetters];
+        double[] input = OneHot(letter);
+        double[] embed = MaalMatrix(input, Embedding);
+        return MaalMatrix(embed, Output);
     }
 
     // Eén trainstap op het paar (huidige letter → volgende letter). Pseudocode: cursus p. 87.
     public void TrainStap(char huidige, char volgende, double eta)
     {
+        double[] input = OneHot(huidige);
+        double[] embed = MaalMatrix(input, Embedding);
+        double[] voorspelling = MaalMatrix(embed, Output);
+
+        double[] fout = new double[AantalLetters];
+        for (int k = 0; k < input.Length; k++)
+        {
+            fout[k] = OneHot(volgende)[k]-voorspelling[k];
+            double[] gradientEmb = new double[Embedding.Length];
+            double som = 0;
+            for (int j = 0; j < Embedding.Length; j++)
+            {
+               som += fout[k]*Output[j,k];
+
+               Output[j,k] += eta * fout[k] * embed[j];
+
+               for (int i = 0; i < Embedding.GetLength(0); i++)
+                {
+                    Embedding[i, j] += eta * gradientEmb[j] * input[i];
+                }
+            }
+        }
+
         // Stappen:
         // 1  forward: input = OneHot(huidige), emb = MaalMatrix(input, Embedding),
         //             voorspelling = MaalMatrix(emb, Output)
