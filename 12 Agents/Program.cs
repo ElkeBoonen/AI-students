@@ -1,68 +1,75 @@
-// Les 12 – AI-agents
-// Elke test print het resultaat naast de verwachte waarde.
-// Methodes die nog niet af zijn, geven een standaardwaarde terug: het programma crasht niet.
+// Les 12 – Jouw eigen AI-agent
+// Een echt taalmodel (Ollama, lokaal op je laptop) = het brein.  Tools = de handen.  Session = het geheugen.
+// GEGEVEN: in dit bestand pas je enkel de gemarkeerde regels aan (BLOK 2, BLOK 3 en BLOK 4).
 
-using System.Globalization;
+using Microsoft.Agents.AI;
+using Microsoft.Extensions.AI;
+using OllamaSharp;
 
-// zodat getallen met een punt verschijnen (0.5), zoals op de slides
-CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+Console.OutputEncoding = System.Text.Encoding.UTF8;   // voor 🔧 en ✋
 
-// ---------------------------------------------------------------------
-Console.WriteLine("===== BLOK 1 – Geheugen ophalen =====");
-// ---------------------------------------------------------------------
-// Vectorstore uit de cursus (12.7.3)
-var geheugen = new List<double[]> { new double[] { 1, 0, 1 }, new double[] { 0, 1, 1 }, new double[] { 1, 1, 0 } };
-double[] q = { 1, 0, 0 };
-for (int i = 0; i < geheugen.Count; i++)
-    Check($"cos(Q, M{i + 1})", Agent.Cosine(q, geheugen[i]), i == 1 ? "0" : "0.707");
-Console.WriteLine($"{"Top-1 herinnering",-34} M{Agent.HaalOp(q, geheugen) + 1}   verwacht: M1");
-Console.WriteLine($"{"Top-1 voor (0, 1, 0)",-34} M{Agent.HaalOp([0, 1, 0], geheugen) + 1}   verwacht: M2");
+var endpoint = Environment.GetEnvironmentVariable("OLLAMA_ENDPOINT") ?? "http://localhost:11434";
+var model = Environment.GetEnvironmentVariable("OLLAMA_MODEL_NAME") ?? "qwen3:4b";
 
-// ---------------------------------------------------------------------
-Console.WriteLine("\n===== BLOK 2 – Welke tool past? =====");
-// ---------------------------------------------------------------------
-var tools = new List<Tool>
+const string instructies =
+    "Je bent een filmadviseur. Antwoord altijd kort, in het Nederlands. " +
+    "Gebruik de tools om te weten wie wat al zag en hoe hoog een film voorspeld wordt. " +
+    "Verzin nooit zelf ratings.";
+
+// 1. Het brein (het taalmodel) en de handen (de tools)
+AIAgent agent = new OllamaApiClient(new Uri(endpoint), model)
+    .AsAIAgent(
+        instructions: instructies,
+        name: "FilmAgent",
+        tools: [
+            AIFunctionFactory.Create(FilmTools.GetCatalogus),
+            AIFunctionFactory.Create(FilmTools.GetFilmHistoriek),
+            AIFunctionFactory.Create(FilmTools.VoorspelRating),
+            AIFunctionFactory.Create(WeerTools.GetVoorspelling),
+            // BLOK 2: haal de // weg om je dobbelsteen aan de agent te geven
+            // AIFunctionFactory.Create(MijnTools.GooiDobbelsteen),
+            // BLOK 3: idem voor het controlepunt
+            // AIFunctionFactory.Create(MijnTools.BoekFilm),
+        ]);
+
+// 2. Hetzelfde model zonder tools: om te zien dat een LLM zelf niets 'doet'
+AIAgent zonderTools = new OllamaApiClient(new Uri(endpoint), model)
+    .AsAIAgent(instructions: instructies, name: "ZonderTools");
+
+// 3. Het geheugen: een session onthoudt wat er eerder gezegd werd ("Ik ben Yusuf")
+AgentSession session = await agent.CreateSessionAsync();
+
+Console.WriteLine($"FilmAgent met model {model} op {endpoint}");
+Console.WriteLine("Probeer bijvoorbeeld:");
+Console.WriteLine("  Ik ben Yusuf. Welke film moet ik vanavond kijken?");
+Console.WriteLine("  zonder: Ik ben Yusuf. Welke film moet ik vanavond kijken?");
+Console.WriteLine("  Wat wordt het weer morgen in Gent?");
+Console.WriteLine("Typ 'stop' om te stoppen.\n");
+
+while (true)
 {
-    new("GetVoorspelling", "Geeft de weersvoorspelling voor een stad op een datum"),
-    new("GetFilmHistoriek", "Geeft de films die de gebruiker al bekeek, om te kiezen wat hij vanavond kan kijken"),
-    new("VoorspelRating", "Voorspelt de rating die een gebruiker aan een film zou geven"),
-};
-Console.WriteLine($"Woordenschat: {string.Join(", ", Agent.Woordenschat)}");
-foreach (var t in tools)
-    Console.WriteLine($"  {t.Naam,-17} ({string.Join(", ", Agent.Embed(t.Beschrijving))})");
+    Console.Write("> ");
+    string? vraag = Console.ReadLine();
+    if (string.IsNullOrWhiteSpace(vraag)) continue;
+    if (vraag.Trim().Equals("stop", StringComparison.OrdinalIgnoreCase)) break;
 
-string[] vragen =
-{
-    "Wat voor weer wordt het morgen in Gent?",
-    "Welke film moet ik vanavond kijken?",
-    "Hoeveel sterren zou Lotte film D geven?",
-};
-string[] verwacht = { "GetVoorspelling 0.707", "GetFilmHistoriek 1", "GetFilmHistoriek 0.707" };
-for (int i = 0; i < vragen.Length; i++)
-{
-    var (tool, score) = Agent.KiesTool(vragen[i], tools);
-    Console.WriteLine($"{vragen[i],-42} → {tool.Naam} {score:0.###}   verwacht: {verwacht[i]}");
+    bool metTools = !vraag.StartsWith("zonder:", StringComparison.OrdinalIgnoreCase);
+    string tekst = metTools ? vraag : vraag["zonder:".Length..].Trim();
+
+    try
+    {
+        // 4. De agent beslist zelf of en welke tools hij nodig heeft (de gele 🔧-regels)
+        //    BLOK 4, experiment 1: haal ", session" weg en kijk wat er met het geheugen gebeurt
+        var antwoord = await (metTools ? agent.RunAsync(tekst, session) : zonderTools.RunAsync(tekst));
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.WriteLine($"\n{(metTools ? "FilmAgent" : "Zonder tools")}: {antwoord}\n");
+        Console.ResetColor();
+    }
+    catch (Exception ex)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine($"Fout: {ex.Message}");
+        Console.WriteLine("Draait Ollama? Test met: ollama run " + model + " \"hallo\"");
+        Console.ResetColor();
+    }
 }
-Console.WriteLine(Agent.FunctieAanroep("GetVoorspelling", "stad", "Gent"));
-
-// ---------------------------------------------------------------------
-Console.WriteLine("\n===== BLOK 3 – Sense → Plan → Act → Learn =====");
-// ---------------------------------------------------------------------
-// Een weer-API die de eerste keer een time-out geeft
-string? WankeleApi(int poging) => poging == 1 ? null : "8 °C, regen";
-
-var log = new List<string>();
-var (resultaat, pogingen) = Agent.AgentLus(WankeleApi, maxPogingen: 3, log);
-log.ForEach(l => Console.WriteLine("  " + l));
-Console.WriteLine($"{"Resultaat",-34} {resultaat ?? "geen"} na {pogingen} pogingen   verwacht: 8 °C, regen na 2 pogingen");
-
-log.Clear();
-(resultaat, pogingen) = Agent.AgentLus(WankeleApi, maxPogingen: 1, log);
-log.ForEach(l => Console.WriteLine("  " + l));
-Console.WriteLine($"{"Resultaat met max 1 poging",-34} {resultaat ?? "geen"} na {pogingen} pogingen   verwacht: geen na 1 pogingen");
-
-// ---------------------------------------------------------------------
-// Hulpfuncties – niet aanpassen
-// ---------------------------------------------------------------------
-static void Check(string wat, double resultaat, string verwacht) =>
-    Console.WriteLine($"{wat,-34} {resultaat:0.###}   verwacht: {verwacht}");

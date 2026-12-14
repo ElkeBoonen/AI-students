@@ -1,15 +1,15 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\12 Agents\\12 Agents.csproj": {}
+    "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\12 Agents\\Les12_Agent.csproj": {}
   },
   "projects": {
-    "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\12 Agents\\12 Agents.csproj": {
+    "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\12 Agents\\Les12_Agent.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\12 Agents\\12 Agents.csproj",
-        "projectName": "12 Agents",
-        "projectPath": "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\12 Agents\\12 Agents.csproj",
+        "projectUniqueName": "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\12 Agents\\Les12_Agent.csproj",
+        "projectName": "Les12_Agent",
+        "projectPath": "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\12 Agents\\Les12_Agent.csproj",
         "packagesPath": "C:\\Users\\u0116591\\.nuget\\packages\\",
         "outputPath": "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\12 Agents\\obj\\",
         "projectStyle": "PackageReference",
@@ -45,6 +45,16 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
+          "dependencies": {
+            "Microsoft.Agents.AI": {
+              "target": "Package",
+              "version": "[1.29.0, )"
+            },
+            "OllamaSharp": {
+              "target": "Package",
+              "version": "[5.5.2, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

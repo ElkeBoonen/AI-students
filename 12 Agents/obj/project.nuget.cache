@@ -1,8 +1,27 @@
 {
   "version": 2,
-  "dgSpecHash": "LyMiQ7Beptw=",
+  "dgSpecHash": "/gNbNiRSTK4=",
   "success": true,
-  "projectFilePath": "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\12 Agents\\12 Agents.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "C:\\Users\\u0116591\\OneDrive - Thomas More\\GitHub 24-25\\AI-students\\12 Agents\\Les12_Agent.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\u0116591\\.nuget\\packages\\google.protobuf\\3.30.2\\google.protobuf.3.30.2.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\microsoft.agents.ai\\1.29.0\\microsoft.agents.ai.1.29.0.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\microsoft.agents.ai.abstractions\\1.29.0\\microsoft.agents.ai.abstractions.1.29.0.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\microsoft.extensions.ai\\11.0.1\\microsoft.extensions.ai.11.0.1.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\microsoft.extensions.ai.abstractions\\11.0.1\\microsoft.extensions.ai.abstractions.11.0.1.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\microsoft.extensions.ai.evaluation\\11.0.1\\microsoft.extensions.ai.evaluation.11.0.1.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\11.0.0\\microsoft.extensions.caching.abstractions.11.0.0.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\microsoft.extensions.compliance.abstractions\\11.0.1\\microsoft.extensions.compliance.abstractions.11.0.1.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\11.0.0\\microsoft.extensions.dependencyinjection.abstractions.11.0.0.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\microsoft.extensions.filesystemglobbing\\11.0.0\\microsoft.extensions.filesystemglobbing.11.0.0.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\11.0.0\\microsoft.extensions.logging.abstractions.11.0.0.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\microsoft.extensions.objectpool\\10.0.15\\microsoft.extensions.objectpool.10.0.15.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\microsoft.extensions.primitives\\11.0.0\\microsoft.extensions.primitives.11.0.0.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\microsoft.extensions.vectordata.abstractions\\11.0.1\\microsoft.extensions.vectordata.abstractions.11.0.1.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\microsoft.ml.tokenizers\\2.0.0\\microsoft.ml.tokenizers.2.0.0.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\ollamasharp\\5.5.2\\ollamasharp.5.5.2.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\system.diagnostics.diagnosticsource\\11.0.0\\system.diagnostics.diagnosticsource.11.0.0.nupkg.sha512",
+    "C:\\Users\\u0116591\\.nuget\\packages\\system.numerics.tensors\\11.0.0\\system.numerics.tensors.11.0.0.nupkg.sha512"
+  ],
   "logs": []
 }
