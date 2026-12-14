@@ -28,6 +28,7 @@ Typ een vraag na `>`. Met `stop` sluit je af. Ollama moet op de achtergrond draa
 | 2 Jouw eigen tool | `MijnTools.cs` + 1 regel in `Program.cs` | schrijf `GooiDobbelsteen` en geef hem aan de agent |
 | 3 Het controlepunt | `MijnTools.cs` + 1 regel in `Program.cs` | `BoekFilm` vraagt eerst "Mag dat? (j/n)" aan de mens |
 | 4 Experimenteer | `Program.cs`, `WeerTools.cs`, `FilmTools.cs` | geheugen weg, een vage beschrijving, een API die faalt, een rem |
+| 5 Kerstkado-agent | `KadoTools.cs` + 2 regels in `Program.cs` | schrijf `ZoekCadeau` en `BestelCadeau` (met ✋). Praat ermee via `kado: …` |
 
 ## Problemen?
 | Probleem | Oplossing |

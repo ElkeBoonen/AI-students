@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Les12_Agent")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c884b723e1e895d6b03660b26bdeb397bdc925ec")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8c649bc910553af5fcd275e4d01451e796b5b1d6")]
 [assembly: System.Reflection.AssemblyProductAttribute("Les12_Agent")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Les12_Agent")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
