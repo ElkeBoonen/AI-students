@@ -12,7 +12,13 @@ public static class KadoTools
     // De winkel (verzonnen). Elk cadeau hoort bij één interesse.
     static readonly (string Naam, double Prijs, string Interesse)[] Catalogus =
     [
-        ("Kookboek Soepen van de wereld", 18, "koken"),
+        ("Kookboek", 18, "koken"),
+        ("Europese roadtrips", 18, "reizen"),
+        ("Kompas", 18, "reizen"),
+        ("Legoset", 50, "lego"),
+        ("Sokken", 10, "wandelen"),
+        ("netflix abonnement", 18, "films"),
+        ("cinema ticket", 10, "films"),
         ("Pannenset",                     45, "koken"),
         ("Kruidentuin voor op het raam",  22, "tuinieren"),
         ("Tuinhandschoenen",              12, "tuinieren"),
@@ -23,7 +29,7 @@ public static class KadoTools
         ("Gamekaart",         20, "gamen"),
         ("Koptelefoon",                   55, "muziek"),
         ("Vinylplaat",                    24, "muziek"),
-        ("Puzzel van 1000 stukken",       16, "puzzels"),
+        ("Idiote puzzels voor slimme mensen",       16, "puzzels"),
         ("Wandelstokken",                 38, "wandelen"),
         ("Thermosfles",                   20, "wandelen"),
     ];
@@ -36,7 +42,7 @@ public static class KadoTools
     public static string GetFamilie()
     {
         FilmTools.Log("GetFamilie", "");
-        return "Mama: koken en tuinieren. Papa: fietsen en koffie. Lotte (zus): gamen en muziek. Opa: puzzels en wandelen.";
+        return "Moeke: koken, lezen, reizen en koffie. Vake: fietsen en films. Tuur (broer): muziek en lego. Jan: muziek en gamen. Mies: muziek en lezen. Bob: puzzels en gamen. Opa: tuinieren en wandelen.";
     }
 
     [Description("Geeft hoeveel euro er nog over is van het kerstbudget.")]
@@ -50,7 +56,7 @@ public static class KadoTools
     // BLOK 5a – Zoek een cadeau
     // =====================================================================
 
-    [Description("")]   // Schrijf zelf één of twee zinnen: wat doet deze tool?
+    [Description("Ik zoek een kado voor iemand")]   // Schrijf zelf één of twee zinnen: wat doet deze tool?
     public static string ZoekCadeau(
         [Description("Eén woord: waar de persoon van houdt, bijvoorbeeld gamen.")] string interesse,
         [Description("De maximumprijs in euro, bijvoorbeeld 30.")] double maxPrijs)
@@ -59,11 +65,13 @@ public static class KadoTools
 
         // Stappen:
         // 1  houd uit Catalogus enkel de cadeaus over met dezelfde Interesse en Prijs <= maxPrijs
-        //    (Hint: Catalogus.Where(c => c.Interesse == interesse && c.Prijs <= maxPrijs))
+        var kadoos = Catalogus.Where(c => c.Interesse == interesse && c.Prijs <= maxPrijs).Select(c => $"{c.Naam} ({c.Prijs} euro)").ToList();
+        if (kadoos.Count == 0) return $"Niets gevonden voor {interesse} onder {maxPrijs} euro.";
+        return String.Join("; ", kadoos);
+
         // 2  maak van elk cadeau een tekst: $"{c.Naam} ({c.Prijs} euro)"   (Hint: .Select(...))
         // 3  geen enkel cadeau? geef $"Niets gevonden voor {interesse} onder {maxPrijs} euro." terug
         //    anders: plak ze aan elkaar met string.Join("; ", ...)
-        return "?";
     }
 
     // =====================================================================

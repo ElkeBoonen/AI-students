@@ -9,14 +9,14 @@ public static class MijnTools
     // BLOK 2 – Jouw eigen tool: een dobbelsteen
     // =====================================================================
 
-    [Description("")]   // Schrijf zelf één zin: wat doet deze tool?
+    [Description("Geeft random getal, het gooien van een dobbelsteen")]   // Schrijf zelf één zin: wat doet deze tool?
     public static string GooiDobbelsteen()
     {
         FilmTools.Log("GooiDobbelsteen", "");
         // Stappen:
-        // 1  gooi een dobbelsteen: Random.Shared.Next(1, 7)
-        // 2  geef een zin terug, bv. "Je gooit 4!"
-        return "?";
+        int getal = Random.Shared.Next(1, 7);
+        
+        return "Je gooit " + getal ;
     }
 
     // =====================================================================
@@ -31,11 +31,9 @@ public static class MijnTools
         FilmTools.Log("BoekFilm", $"\"gebruiker\": \"{gebruiker}\", \"film\": \"{film}\"");
 
         // Stappen:
-        // 1  toon: $"De agent wil film {film} boeken voor {gebruiker}. Mag dat? (j/n) "   (Console.Write)
-        // 2  lees het antwoord: string? antwoord = Console.ReadLine();
-        // 3  begint het antwoord met "j"?  geef $"Geboekt: film {film} voor {gebruiker}." terug
-        //    anders                        geef "De gebruiker weigerde. Er is niets geboekt." terug
-        //    (Moeilijke syntax: antwoord.Trim().StartsWith("j", StringComparison.OrdinalIgnoreCase))
-        return "?";
+        Console.Write($"De agent wil film {film} boeken voor {gebruiker}. Mag dat? (j/n) ");
+        string? antwoord = Console.ReadLine();
+        if (antwoord.Trim().ToLower().StartsWith("j")) return $"Geboekt: film {film} voor {gebruiker}.";
+        return "De gebruiker weigerde. Er is niets geboekt.";
     }
 }

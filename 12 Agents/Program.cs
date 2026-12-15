@@ -9,7 +9,7 @@ using OllamaSharp;
 Console.OutputEncoding = System.Text.Encoding.UTF8;   // voor 🔧 en ✋
 
 var endpoint = Environment.GetEnvironmentVariable("OLLAMA_ENDPOINT") ?? "http://localhost:11434";
-var model = Environment.GetEnvironmentVariable("OLLAMA_MODEL_NAME") ?? "qwen3:4b";
+var model = Environment.GetEnvironmentVariable("OLLAMA_MODEL_NAME") ?? "llama3.2";
 
 const string instructies =
     "Je bent een filmadviseur. Antwoord altijd kort, in het Nederlands. " +
@@ -26,10 +26,10 @@ AIAgent agent = new OllamaApiClient(new Uri(endpoint), model)
             AIFunctionFactory.Create(FilmTools.GetFilmHistoriek),
             AIFunctionFactory.Create(FilmTools.VoorspelRating),
             AIFunctionFactory.Create(WeerTools.GetVoorspelling),
-            // BLOK 2: haal de // weg om je dobbelsteen aan de agent te geven
-            // AIFunctionFactory.Create(MijnTools.GooiDobbelsteen),
+            //BLOK 2: haal de // weg om je dobbelsteen aan de agent te geven
+            AIFunctionFactory.Create(MijnTools.GooiDobbelsteen),
             // BLOK 3: idem voor het controlepunt
-            // AIFunctionFactory.Create(MijnTools.BoekFilm),
+            AIFunctionFactory.Create(MijnTools.BoekFilm),
         ]);
 
 // 2. Hetzelfde model zonder tools: om te zien dat een LLM zelf niets 'doet'
